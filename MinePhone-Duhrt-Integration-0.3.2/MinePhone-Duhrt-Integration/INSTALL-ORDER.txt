@@ -1,0 +1,14 @@
+DUHRT + MINEPHONE INTEGRATION
+
+1) BACK UP the current Duhrt project before overwriting anything.
+2) Replace root package.json with the supplied package.json (ws is the only new root dependency).
+3) Replace root web-server.js with the supplied web-server.js.
+4) Add backend/src/server.js at that exact path.
+5) Replace the MinePhone mod source file src/client/java/dev/minephone/client/network/MinePhoneService.java with the supplied file, then rebuild the Fabric mod JAR.
+6) In Wispbyte run: npm install
+7) No secret setup is required: on first launch the backend creates ./data/.minephone-secret automatically. Keep the data/ directory between restarts. Optional overrides are documented in backend/.env.minephone.example.
+8) Keep the current startup command for Duhrt (node index.js or its existing equivalent). Do NOT start a second backend process.
+9) Restart. Check https://YOUR-WISPBYTE-DOMAIN/minephone/health.
+10) Check the existing CZSKTIERS /api/health endpoint and Discord bot commands too.
+
+Do not upload .env, DISCORD_TOKEN, node_modules, or any secret values to ChatGPT/GitHub.
