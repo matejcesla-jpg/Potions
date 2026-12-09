@@ -1,1 +1,23 @@
 
+
+{
+  "schemaVersion": 1,
+  "id": "minephone",
+  "version": "0.1.1",
+  "name": "MinePhone",
+  "description": "A smartphone-style client mod for Minecraft.",
+  "authors": ["MinePhone Team"],
+  "license": "MIT",
+  "environment": "client",
+  "entrypoints": {
+    "client": [
+      "dev.minephone.client.MinePhoneClient"
+    ]
+  },
+  "depends": {
+    "fabricloader": ">=0.18.0",
+    "minecraft": "~1.21.11",
+    "java": ">=21",
+    "fabric-api": "*"
+  }
+}
