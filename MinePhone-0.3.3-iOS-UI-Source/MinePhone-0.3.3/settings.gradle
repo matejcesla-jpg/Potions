@@ -1,0 +1,11 @@
+pluginManagement {
+    repositories {
+        maven { url = 'https://maven.fabricmc.net/' }
+        gradlePluginPortal()
+        mavenCentral()
+    }
+}
+
+// Do not enforce settings-only repositories here: Fabric Loom adds a remapped
+// local repository during plugin setup, which conflicts with FAIL_ON_PROJECT_REPOS.
+rootProject.name = 'MinePhone'
