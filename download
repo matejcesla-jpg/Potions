@@ -1,0 +1,10 @@
+.gradle/
+build/
+out/
+run/
+backend/node_modules/
+backend/data/
+backend/.env
+*.iml
+.idea/
+.vscode/
