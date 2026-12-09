@@ -1,4 +1,5 @@
-name: Build MinePhone 0.3.3
+
+name: Build MinePhone
 
 on:
   push:
@@ -7,12 +8,10 @@ on:
     branches: [main]
   workflow_dispatch:
 
-permissions:
-  contents: read
-
 jobs:
   build:
     runs-on: ubuntu-latest
+
     steps:
       - name: Checkout repository
         uses: actions/checkout@v4
@@ -26,12 +25,11 @@ jobs:
       - name: Set up Gradle
         uses: gradle/actions/setup-gradle@v4
 
-      - name: Build MinePhone 0.3.3
-        run: gradle --no-daemon clean build
+      - name: Build MinePhone
+        run: gradle build
 
-      - name: Upload installable mod JAR
+      - name: Upload mod JAR
         uses: actions/upload-artifact@v4
         with:
-          name: MinePhone-0.3.3
-          path: build/libs/minephone-0.3.3.jar
-          if-no-files-found: error
+          name: MinePhone-JAR
+          path: build/libs/*.jar

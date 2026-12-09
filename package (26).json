@@ -1,0 +1,10 @@
+{
+  "name": "minephone-backend",
+  "version": "0.3.0",
+  "private": true,
+  "description": "MinePhone accounts, presence, contacts and offline messaging backend",
+  "main": "src/server.js",
+  "scripts": { "start": "node src/server.js", "dev": "node --watch src/server.js" },
+  "engines": { "node": ">=20" },
+  "dependencies": { "ws": "^8.18.3" }
+}
