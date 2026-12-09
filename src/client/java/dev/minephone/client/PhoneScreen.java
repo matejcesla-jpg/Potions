@@ -142,12 +142,12 @@ public final class PhoneScreen extends Screen {
         addButton("Search", "⌕", 278, 130, 88, 38, VisualType.PRIMARY, 0xFF2878F0, b -> {
             showingSearchResults = true;
             if (service != null) service.searchUsers(searchInput.getValue())
-                    .whenComplete((ignored, error) -> runOnUi(() -> init(Minecraft.getInstance(), width, height)));
+                    .whenComplete((ignored, error) -> runOnUi(() -> init()));
         });
         addButton("Refresh", "↻", 265, 87, 101, 28, VisualType.PILL, 0x55FFFFFF, b -> {
             showingSearchResults = false;
             if (service != null) service.refreshAll()
-                    .whenComplete((ignored, error) -> runOnUi(() -> init(Minecraft.getInstance(), width, height)));
+                    .whenComplete((ignored, error) -> runOnUi(() -> init()));
         });
 
         if (service == null || !service.isAuthenticated()) {
@@ -165,7 +165,7 @@ public final class PhoneScreen extends Screen {
                 addButton(friend ? name : "+  Add " + name, "›", 24, y, 342, 40,
                         VisualType.ROW, friend ? 0x42FFFFFF : 0xFF2878F0, b -> {
                             if (friend) openChat(id, name);
-                            else service.requestFriend(id).whenComplete((ignored, error) -> runOnUi(() -> init(Minecraft.getInstance(), width, height)));
+                            else service.requestFriend(id).whenComplete((ignored, error) -> runOnUi(() -> init()));
                         });
                 y += 46;
             }
@@ -186,7 +186,7 @@ public final class PhoneScreen extends Screen {
                 String name = value(from, "username");
                 String requestId = value(request, "id");
                 addButton("Accept  " + name, "✓", 24, requestY, 342, 38, VisualType.ROW, 0xFF1E9560,
-                        b -> service.acceptFriendRequest(requestId).whenComplete((ignored, error) -> runOnUi(() -> init(Minecraft.getInstance(), width, height))));
+                        b -> service.acceptFriendRequest(requestId).whenComplete((ignored, error) -> runOnUi(() -> init())));
                 requestY += 44;
             }
         }
@@ -198,7 +198,7 @@ public final class PhoneScreen extends Screen {
         addButton("Send", "↑", 298, 646, 68, 40, VisualType.PRIMARY, 0xFF2878F0, b -> sendCurrentMessage());
         addButton("Refresh", "↻", 310, 93, 56, 30, VisualType.PILL, 0x55FFFFFF, b -> {
             if (service != null) service.fetchMessages(selectedFriendId)
-                    .whenComplete((ignored, error) -> runOnUi(() -> init(Minecraft.getInstance(), width, height)));
+                    .whenComplete((ignored, error) -> runOnUi(() -> init()));
         });
     }
 
@@ -295,7 +295,7 @@ public final class PhoneScreen extends Screen {
         var future = register ? service.register(username, password) : service.login(username, password);
         future.whenComplete((ignored, error) -> runOnUi(() -> {
             if (error == null) navigate("Home");
-            else init(Minecraft.getInstance(), width, height);
+            else init();
         }));
     }
 
@@ -303,7 +303,7 @@ public final class PhoneScreen extends Screen {
         if (service == null || messageInput == null || messageInput.getValue().isBlank()) return;
         String text = messageInput.getValue().trim();
         messageInput.setValue("");
-        service.sendMessage(selectedFriendId, text).whenComplete((ignored, error) -> runOnUi(() -> init(Minecraft.getInstance(), width, height)));
+        service.sendMessage(selectedFriendId, text).whenComplete((ignored, error) -> runOnUi(() -> init()));
     }
 
     private void openApp(String app) {
@@ -357,10 +357,10 @@ public final class PhoneScreen extends Screen {
     private void navigate(String next) {
         page = next;
         if ("Contacts".equals(next) && service != null)
-            service.refreshAll().whenComplete((ignored, error) -> runOnUi(() -> init(Minecraft.getInstance(), width, height)));
+            service.refreshAll().whenComplete((ignored, error) -> runOnUi(() -> init()));
         if ("Chat".equals(next) && service != null)
-            service.fetchMessages(selectedFriendId).whenComplete((ignored, error) -> runOnUi(() -> init(Minecraft.getInstance(), width, height)));
-        if (minecraft != null) init(minecraft, width, height);
+            service.fetchMessages(selectedFriendId).whenComplete((ignored, error) -> runOnUi(() -> init()));
+        if (minecraft != null) init();
     }
 
     private void openChat(String id, String name) {
@@ -480,7 +480,7 @@ public final class PhoneScreen extends Screen {
             drawRoundRect(g, 18, 67, 354, 620, 28, 0x26101827);
             g.drawString(font, "‹", 28, 76, 0xFFFFFFFF, false);
             g.drawCenteredString(font, pageTitle(), PHONE_WIDTH / 2, 82, 0xFFFFFFFF);
-            g.drawRoundRect(22, 112, PHONE_WIDTH - 22, 113, 1, 0x22FFFFFF);
+            g.fill(22, 112, PHONE_WIDTH - 22, 113, 0x22FFFFFF);
         }
 
         switch (page) {
